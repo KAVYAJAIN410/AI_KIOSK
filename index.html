@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hospital Voice Kiosk</title>
+  </head>
+  <body>
+    <button id="start">Start Talking</button>
+    <button id="stop">Stop</button>
+
+    <script type="module">
+      import { RetellClient } from "https://cdn.retellai.com/sdk/client.js";
+
+      const retell = new RetellClient({
+        apiKey: "key_2ac5c10abea8d7f73e753baf4699",   // public key
+        agentId: "llm_dd449240142c21f75503ce56271d",        // configured in Retell dashboard
+      });
+
+      document.getElementById("start").onclick = async () => {
+        await retell.startConversation();
+        console.log("🎤 Conversation started");
+      };
+
+      document.getElementById("stop").onclick = async () => {
+        await retell.stopConversation();
+        console.log("🛑 Conversation stopped");
+      };
+
+      // Optional: listen to events
+      retell.on("conversation_started", () => {
+        console.log("Agent ready");
+      });
+
+      retell.on("conversation_ended", () => {
+        console.log("Conversation ended");
+      });
+    </script>
+  </body>
+</html>
